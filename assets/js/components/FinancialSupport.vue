@@ -433,7 +433,7 @@
                         <label v-else>{{ $t('Termine') }} (Übersetzung {{ locale.toUpperCase() }})</label>
                         <div class="financial-support-component-form-section-appointments">
                             <div class="row" v-for="(appointment, index) in (locale === 'de' ? financialSupport.appointments : financialSupport.translations[locale].appointments)">
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <label>{{ $t('Datum') }}</label>
                                     <date-picker mode="date" :is24hr="true" v-model="appointment.date" :locale="'de'">
                                         <template v-slot="{ inputValue, inputEvents }">
@@ -444,7 +444,11 @@
                                         </template>
                                     </date-picker>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-3">
+                                    <label>{{ $t('Titel') }}</label>
+                                    <input type="text" class="form-control" v-model="appointment.title" placeholder="Titel">
+                                </div>
+                                <div class="col-md-4">
                                     <label>{{ $t('Beschreibung') }}</label>
                                     <ckeditor :editor="editor" :config="editorConfig"
                                               v-model="appointment.description" :placeholder="$t('Beschreibung')"></ckeditor>

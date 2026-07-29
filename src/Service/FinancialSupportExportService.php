@@ -985,7 +985,7 @@ class FinancialSupportExportService
                         $date = new \DateTime($appointment['date']);
                         $appointments[] = $date->format('Y-m-d H:i:s');
                         if (isset($appointment['description'])) {
-                            $appointmentTexts[] = (($appointment['title'] ?? null) ? $appointment['title'].'_*_' : '').$date->format('d.m.Y') . ': ' . strip_tags($appointment['description']);
+                            $appointmentTexts[] = (($appointment['title'] ?? null) ? $appointment['title'] : $this->translator->trans('Sonstiger Termin', [], null, $locale)).'_*_'.$date->format('d.m.Y') . ': ' . strip_tags($appointment['description']);
                         }
                     }
                 }
@@ -1751,7 +1751,7 @@ class FinancialSupportExportService
             }
             
             if (!empty($parts)) {
-                $appointmentStrings[] = (($appointment['title'] ?? null) ? $appointment['title'].'_*_' : '').implode(': ', $parts);
+                $appointmentStrings[] = (($appointment['title'] ?? null) ? $appointment['title'] : $this->translator->trans('Sonstiger Termin', [], null, $locale)).'_*_'.implode(': ', $parts);
             }
         }
         

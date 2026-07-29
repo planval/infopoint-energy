@@ -445,8 +445,13 @@
                                     </date-picker>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>{{ $t('Titel') }}</label>
-                                    <input type="text" class="form-control" v-model="appointment.title" placeholder="Titel">
+                                    <label>{{ $t('Typ') }}</label>
+                                    <div class="select-wrapper">
+                                        <select class="form-control" v-model="appointment.title">
+                                            <option :value="$t('Sonstiger Termin', this.locale)">Sonstiger Termin</option>
+                                            <option :value="$t('Eingabefrist', this.locale)">Eingabefrist</option>
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="col-md-4">
                                     <label>{{ $t('Beschreibung') }}</label>
@@ -943,6 +948,7 @@ export default {
                 }
                 this.financialSupport.appointments.push({
                     date: null,
+                    title: this.$t('Sonstiger Termin', this.locale),
                     description: '',
                 });
             } else {
@@ -951,6 +957,7 @@ export default {
                 }
                 this.financialSupport.translations[this.locale].appointments.push({
                     date: null,
+                    title: this.$t('Sonstiger Termin', this.locale),
                     description: '',
                 });
             }

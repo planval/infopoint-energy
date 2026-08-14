@@ -1224,10 +1224,10 @@ class FinancialSupportExportService
 
             $contactParts = [];
             if (!empty($contact['email'])) {
-                $contactParts[] = '<a href="mailto:'.$contact['email'].'">'.htmlspecialchars($contact['email']).'</a>';
+                $contactParts[] = '<a href="mailto:'.$contact['email'].'" target="_top">'.htmlspecialchars($contact['email']).'</a>';
             }
             if (!empty($contact['phone'])) {
-                $contactParts[] = '<a href="tel:'.$contact['phone'].'">'.htmlspecialchars($contact['phone']).'</a>';
+                $contactParts[] = '<a href="tel:'.$contact['phone'].'" target="_top">'.htmlspecialchars($contact['phone']).'</a>';
             }
             if (!empty($contact['website'])) {
                 $url = $this->normalizeUrl($contact['website']);
@@ -1707,10 +1707,10 @@ class FinancialSupportExportService
             
             // Contact details
             if (!empty($contact['email'])) {
-                $contactParts[] = '<a href="mailto:'.$contact['email'].'">'.htmlspecialchars($contact['email']).'</a>';
+                $contactParts[] = '<a href="mailto:'.$contact['email'].'" target="_top">'.htmlspecialchars($contact['email']).'</a>';
             }
             if (!empty($contact['phone'])) {
-                $contactParts[] = '<a href="tel:'.$contact['phone'].'">'.htmlspecialchars($contact['phone']).'</a>';
+                $contactParts[] = '<a href="tel:'.$contact['phone'].'" target="_top">'.htmlspecialchars($contact['phone']).'</a>';
             }
             if (!empty($contact['website'])) {
                 $url = $this->normalizeUrl($contact['website']);

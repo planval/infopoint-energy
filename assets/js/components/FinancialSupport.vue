@@ -873,6 +873,9 @@ export default {
                                 instrument: ''
                             };
                         }
+                        if (!this.financialSupport.translations[locale].examples) {
+                            this.financialSupport.translations[locale].examples = [];
+                        }
                     });
                     
                     // Ensure contacts have new fields initialized
